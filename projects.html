@@ -13,7 +13,7 @@
     <style>
         .selector-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 12px;
             margin-bottom: 18px;
         }
@@ -194,6 +194,9 @@
             line-height: 1.55;
             color: var(--ink-soft);
         }
+        .selector-card.wide-span {
+            grid-column: 1 / -1;
+        }
         @media (max-width: 1024px) {
             .selector-grid, .contour-subgrid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -282,16 +285,43 @@
                         <div class="selector-title">A CUP · акап.рф</div>
                         <div class="selector-sub">Кофейное снабжение офисов и загородный сервис A CUP · Стройка</div>
                     </button>
+
+                    <button type="button" class="selector-card" data-project-tab="suprlan-lk" role="tab" aria-selected="false">
+                        <div class="selector-top">
+                            <span class="selector-code">05</span>
+                            <span class="selector-pill">B2B · Контур изделия</span>
+                        </div>
+                        <div class="selector-title">SUPRLAN LK · mountingbox.ru</div>
+                        <div class="selector-sub">Параметрический матчинг совместимости, рендер STL и симуляция сборки</div>
+                    </button>
+
+                    <button type="button" class="selector-card" data-project-tab="art-surgery" role="tab" aria-selected="false">
+                        <div class="selector-top">
+                            <span class="selector-code">06</span>
+                            <span class="selector-pill">MedTech · Контур</span>
+                        </div>
+                        <div class="selector-title">Art Surgery</div>
+                        <div class="selector-sub">Синхронизация запроса пациента и маршрутизация показаний в хирургии</div>
+                    </button>
+
+                    <button type="button" class="selector-card wide-span" data-project-tab="osteo-atlas" role="tab" aria-selected="false">
+                        <div class="selector-top">
+                            <span class="selector-code">07</span>
+                            <span class="selector-pill">MedTech · Научно-справочный 3D-атлас</span>
+                        </div>
+                        <div class="selector-title">OsteoAtlas 3D · Краниофациальная топография</div>
+                        <div class="selector-sub">Пространственный WebGL2-навигатор (69 441 вершина), повершинная разметка 15 костей черепа, синхронизированный голосовой разбор хирурга и контур авторского рецензирования</div>
+                    </button>
                 </div>
 
                 <!-- Панель фильтрации -->
                 <div class="filter-bar">
                     <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                         <button type="button" id="showAllBtn" class="btn sm" data-project-tab="all">
-                            Все проекты (4)
+                            Все проекты (7)
                         </button>
                         <span id="activeFilterLabel" style="font-family: var(--sans); font-size: 0.84rem; color: var(--ink-soft);">
-                            Показаны все действующие направления (4)
+                            Показаны все действующие направления (7)
                         </span>
                     </div>
                 </div>
@@ -463,6 +493,102 @@
                         </div>
                     </div>
                 </article>
+
+                <!-- 05. SUPRLAN LK (mountingbox.ru) -->
+                <article class="project-panel" data-project-id="suprlan-lk" id="suprlan-lk">
+                    <div class="project-card">
+                        <div class="project-card-head">
+                            <span class="school-badge">05 · SUPRLAN LK (mountingbox.ru)</span>
+                            <span class="tag teal">Инженерный контур изделия · B2B</span>
+                        </div>
+                        <h2>SUPRLAN LK — параметрический матчинг совместимости и цифровые модели изделия</h2>
+                        <div class="project-subtitle">Инженерный контур сопровождения серийной монтажной системы (производитель — ООО «СУПР») · <a href="https://mountingbox.ru" target="_blank" rel="noopener">mountingbox.ru</a></div>
+                        <p class="project-prose">
+                            При выводе на рынок модульного конструктива (11 сборок из единой базовой геометрии) главным узким местом внедрения становится проверка физической стыковки на стороне проектировщика и монтажника. Вокруг серийного изделия развёрнут прикладной контур табличного сопоставления, CAD-визуализации и полевой симуляции.
+                        </p>
+                        <table class="spec-table">
+                            <tbody>
+                                <tr>
+                                    <th>Матрица посадочных геометрий</th>
+                                    <td>Нормализованный реестр сопоставления корпусов телекамер различных вендоров с модификациями монтажного узла и картами крепежа (снимает ручную сверку чертежей при комплектации спецификаций).</td>
+                                </tr>
+                                <tr>
+                                    <th>Браузерный рендер STL и симуляция сборки</th>
+                                    <td>Легковесная визуализация твердотельных моделей (<code>v1 / v2</code>) напрямую на смартфоне в полевых условиях и интерактивный тренажёр цикла монтажа («Монтажник LK»).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="tool-links">
+                            <a href="https://mountingbox.ru" target="_blank" rel="noopener" class="btn sm">Перейти на mountingbox.ru ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 06. Art Surgery -->
+                <article class="project-panel" data-project-id="art-surgery" id="art-surgery">
+                    <div class="project-card">
+                        <div class="project-card-head">
+                            <span class="school-badge">06 · Art Surgery</span>
+                            <span class="tag oxide">MedTech · Прикладной контур</span>
+                        </div>
+                        <h2>Art Surgery — синхронизация запроса и маршрутизация показаний в хирургии</h2>
+                        <div class="project-subtitle">Прикладной контур в эстетической и реконструктивной медицине · стенд предпроектной верификации</div>
+                        <p class="project-prose">
+                            В эстетической медицине входной запрос пациента принципиально неформализован: словесные описания желаемой формы субъективны, а асимметрия медицинских знаний ведёт либо к расхождению ожиданий, либо к выбору неработающих процедур. Проект переносит методы группы — сведение размытых предпочтений к дискретным осям и правилам отсечения — в живую клиническую практику.
+                        </p>
+                        <table class="spec-table">
+                            <tbody>
+                                <tr>
+                                    <th>Декомпозиция ожиданий в парные выборы</th>
+                                    <td>Вместо свободного опроса пациент проходит серию визуальных дихотомий (характер опоры тканей, порог заметности вмешательства, режим ведения), сворачиваемых в формализованный бриф к приёму и параметризованный по зонам график реабилитации.</td>
+                                </tr>
+                                <tr>
+                                    <th>Дерево первичного отсечения (Triage) и научный индекс</th>
+                                    <td>Сценарная модель с жёсткими границами применимости (отделение неинвазивных задач от анатомических состояний, где консервативные методы дают нулевой или обратный эффект) в связке с аналитическим мониторингом профильной периодики (<em>PRS, ASJ</em>).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="tool-links">
+                            <a href="art-surgery/" class="btn sm">Открыть рабочий стенд →</a>
+                            <a href="art-surgery/?review=1" class="btn sm ghost">✎ Режим рецензии врача →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 07. OsteoAtlas 3D -->
+                <article class="project-panel" data-project-id="osteo-atlas" id="osteo-atlas">
+                    <div class="project-card">
+                        <div class="project-card-head">
+                            <span class="school-badge">07 · OsteoAtlas 3D</span>
+                            <span class="tag oxide">MedTech · Научно-справочное 3D-издание</span>
+                        </div>
+                        <h2>OsteoAtlas 3D — пространственный 3D-атлас и топографический навигатор остеологии черепа</h2>
+                        <div class="project-subtitle">Интерактивный справочно-визуализационный комплекс (WebGL2) · авторский разбор пластического микрохирурга Л. А. Биячуевой</div>
+                        <p class="project-prose">
+                            Плоские анатомические иллюстрации и разрозненные снимки плохо передают трёхмерную стыковку костей черепа, ход каналов черепных нервов и глубину воздухоносных пазух. В совместной R&amp;D-разработке с практикующим реконструктивным микрохирургом собран браузерный пространственный справочник клинической остеологии, синхронизирующий высокоточную 3D-модель с голосовым разбором и контуром редакторской верификации.
+                        </p>
+                        <table class="spec-table">
+                            <tbody>
+                                <tr>
+                                    <th>Повершинная 3D-разметка (WebGL2)</th>
+                                    <td>Собственный легковесный рендер без внешних 3D-движков отрисовывает меш черепа (<code>69&nbsp;441</code> вершина) с 8-канальными повершинными картами зубчатых швов, артериальных борозд, линий фасциальной фиксации и сосудисто-нервных отверстий ЧМН по всем 15 костям мозгового и лицевого отделов.</td>
+                                </tr>
+                                <tr>
+                                    <th>Синхронизация голоса, сечений и стекла</th>
+                                    <td>Аудиодорожки автора управляют ракурсами камеры, плоскостями распила свода, рентген-просвечиванием пазух и фантомным окружением изолированной кости; поверх 3D-модели работает виртуальное предметное стекло для пометок стилусом и сохранения карточек в личный конспект.</td>
+                                </tr>
+                                <tr>
+                                    <th>Правовой статус и контур рецензирования</th>
+                                    <td>Продукт реализован строго в правовом режиме электронного научно-справочного и информационно-методического издания (вне контура лицензируемых образовательных программ по ФЗ №&nbsp;273-ФЗ и вне контура медицинских изделий по ФЗ №&nbsp;323-ФЗ) со встроенным редакторским пультом приёмки, плюсов/минусов и живых текстовых правок автора.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="tool-links">
+                            <a href="osteo-atlas/" class="btn sm">Открыть 3D-атлас →</a>
+                            <a href="osteo-atlas/?review=1" class="btn sm ghost">✎ Режим рецензии и правок автора →</a>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
     </main>
@@ -495,7 +621,10 @@
             splash: '01 · СПЛЭШ',
             edu: '02 · Heuristics · Edu',
             arkady: '03 · Аркадий Ильич',
-            acup: '04 · A CUP (акап.рф)'
+            acup: '04 · A CUP (акап.рф)',
+            'suprlan-lk': '05 · SUPRLAN LK (mountingbox.ru)',
+            'art-surgery': '06 · Art Surgery',
+            'osteo-atlas': '07 · OsteoAtlas 3D'
         };
 
         function activateTab(key, updateHash) {
@@ -510,7 +639,7 @@
             }
             if (label) {
                 label.innerHTML = key === 'all'
-                    ? 'Показаны все действующие направления (4)'
+                    ? 'Показаны все действующие направления (7)'
                     : 'Выбран проект: <strong>' + (titles[key] || key) + '</strong>';
             }
             panels.forEach(function (p) {

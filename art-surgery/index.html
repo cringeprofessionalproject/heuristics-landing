@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f3eee7" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Лариса Биячуева · Пластический и реконструктивный микрохирург | ИПХиК × ЭВРИТЕХ</title>
+    <meta
+      name="description"
+      content="Пластический хирург Лариса Адильевна Биячуева (АО «ИПХиК», Москва). Реальные результаты До и После, честный разбор показаний и запись на консультацию."
+    />
+    <script type="module" crossorigin src="/art-surgery/assets/index-DK8K_OvD.js"></script>
+    <link rel="stylesheet" crossorigin href="/art-surgery/assets/index-D2cMT0lC.css">
+  </head>
+  <body>
+    <!-- TOP BAR (Desktop) -->
+    <div class="telemetry-bar">
+      <div class="telemetry-inner">
+        <div class="telemetry-left">
+          <span><i class="status-dot"></i>&nbsp;АО «ИПХиК» · Москва, ул. Ольховская, 27</span>
+          <span>Член ISAPS · Аспирантура Сеченовского университета</span>
+        </div>
+        <div class="telemetry-right">
+          <a href="#evritech-partner" class="evritech-pill">Технологический партнёр · ООО «ЭВРИТЕХ»</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="brand-lockup">
+          <div class="brand-monogram">ЛБ</div>
+          <div class="brand-titles">
+            <span class="brand-name">Лариса Биячуева</span>
+            <span class="brand-sub">Пластический хирург · ИПХиК</span>
+          </div>
+        </a>
+
+        <nav class="main-nav" aria-label="Основная навигация">
+          <a href="#results">Результаты</a>
+          <a href="#doctor">О враче</a>
+          <a href="#prepare">Разобраться перед визитом</a>
+          <a href="#appointment">Запись</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn-primary" id="header-book-btn" data-open-booking>Запись</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. HERO — one primary action -->
+      <section class="hero-section" id="top">
+        <canvas id="golden-grid-canvas" aria-hidden="true"></canvas>
+
+        <div class="section-shell hero-grid">
+          <div>
+            <div class="hero-kicker-row">
+              <span class="kicker-badge">Эстетическая и реконструктивная хирургия</span>
+            </div>
+
+            <h1 class="hero-title serif-heading">
+              Когда взгляды на красоту совпадают — рождается
+              <span class="italic-accent">естественный результат.</span>
+            </h1>
+
+            <p class="hero-lead">
+              Омоложение лица, эндоскопическая маммопластика без разрезов на груди и восстановление тела после родов
+              в Институте пластической хирургии и косметологии.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#results" class="btn-bronze">Смотреть результаты →</a>
+              <button type="button" class="link-quiet" data-open-booking>Сразу записаться на консультацию</button>
+            </div>
+
+            <div class="hero-stats-strip" id="hero-stats-mount"></div>
+          </div>
+
+          <div class="hero-portrait-wrap">
+            <div class="portrait-frame">
+              <div class="portrait-img-box">
+                <img src="/art-surgery/assets/doctor-portrait.jpg" alt="Пластический хирург Лариса Адильевна Биячуева" />
+                <span class="reticle-corner reticle-tl"></span>
+                <span class="reticle-corner reticle-tr"></span>
+                <span class="reticle-corner reticle-bl"></span>
+                <span class="reticle-corner reticle-br"></span>
+              </div>
+              <div class="portrait-caption-bar">
+                <span>Лариса Адильевна Биячуева · ИПХиК</span>
+                <span>ISAPS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. RESULTS — 3 featured stories, rest on demand -->
+      <section id="results" class="section-block bg-alabaster">
+        <div class="section-shell">
+          <div class="section-header-split">
+            <div>
+              <span class="mono-tag">Результаты практики</span>
+              <h2 class="section-title serif-heading">
+                До и После на <span class="italic-accent">живых людях</span>
+              </h2>
+            </div>
+            <p class="section-desc">
+              Обычные пациенты, разные возрасты и задачи, без модельного глянца. Снимки стоят рядом: сразу видна
+              разница. Нажмите на пару, чтобы открыть крупно.
+            </p>
+          </div>
+
+          <div class="results-filter-bar" id="results-filter-mount" style="display:none;"></div>
+          <div class="ba-grid" id="results-sliders-mount"></div>
+          <div class="results-more-row" id="results-more-mount"></div>
+        </div>
+      </section>
+
+      <!-- 3. DOCTOR — short, details on demand -->
+      <section id="doctor" class="section-block">
+        <div class="section-shell">
+          <div class="section-header-split">
+            <div>
+              <span class="mono-tag">О враче</span>
+              <h2 class="section-title serif-heading">
+                Школа, династия и <span class="italic-accent">честный подход</span>
+              </h2>
+            </div>
+            <p class="section-desc">
+              Первый МГМУ им. Сеченова, международные доклады и преподавание врачам. Пластическая операция
+              предлагается только там, где она действительно нужна.
+            </p>
+          </div>
+
+          <div class="authority-grid">
+            <div class="credential-list" id="credentials-mount"></div>
+
+            <div class="equipment-panel">
+              <div class="dynasty-callout">
+                <div class="mono-tag" style="margin-bottom:6px;">Три поколения врачей</div>
+                <p>
+                  «Моя бабушка — заслуженный врач Дагестана, мама — кардиолог федерального масштаба. В нашей семье
+                  к здоровью пациента принято относиться честно: не назначать лишних вмешательств и отвечать за
+                  каждый наложенный шов.»
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <details class="disclosure">
+            <summary>
+              <span>Оснащение, условия и научная база</span>
+              <span class="disclosure-hint">Для тех, кто хочет разобраться глубже</span>
+            </summary>
+            <div class="disclosure-body">
+              <div class="mono-tag" style="margin-bottom:10px;">Оснащение операционной</div>
+              <div class="equip-grid" id="equipment-mount"></div>
+
+              <div class="visual-stream-header" style="margin-top:36px;">
+                <div>
+                  <span class="mono-tag">Операционная и палата ИПХиК</span>
+                </div>
+                <button type="button" class="btn-outline" id="gallery-view-toggle" style="padding:8px 14px; font-size:0.82rem;">
+                  Показать плиткой
+                </button>
+              </div>
+              <div id="visual-stream-mount" class="visual-stream-grid mode-carousel"></div>
+
+              <div class="mono-tag" style="margin:36px 0 12px;">Научный дайджест · PRS &amp; ASJ</div>
+              <div class="science-grid" id="science-mount"></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 4. PREPARE — all tools, opened one at a time -->
+      <section id="prepare" class="section-block bg-alabaster">
+        <div class="section-shell">
+          <div class="section-header-split">
+            <div>
+              <span class="mono-tag">Необязательно, но полезно</span>
+              <h2 class="section-title serif-heading">
+                Разобраться <span class="italic-accent">перед визитом</span>
+              </h2>
+            </div>
+            <p class="section-desc">
+              Три короткие подсказки, которые помогают прийти на консультацию подготовленным. Выберите любую или
+              пропустите и сразу запишитесь.
+            </p>
+          </div>
+
+          <div class="prep-cards" role="tablist" aria-label="Инструменты подготовки">
+            <button type="button" class="prep-card" data-prep-open="calibrator" role="tab" aria-expanded="false">
+              <span class="prep-card-meta">1 минута · 4 шага</span>
+              <span class="prep-card-title">Подобрать ориентиры и узнать срок восстановления</span>
+              <span class="prep-card-sub">Выберите близкие визуальные образы и зону. Покажем календарь восстановления по дням.</span>
+              <span class="prep-card-go">Открыть →</span>
+            </button>
+
+            <button type="button" class="prep-card" data-prep-open="triage" role="tab" aria-expanded="false">
+              <span class="prep-card-meta">2 минуты · 5 ситуаций</span>
+              <span class="prep-card-title">Косметолог или хирург?</span>
+              <span class="prep-card-sub">Разбор типовых случаев: где достаточно ухода, а где операция действительно нужна.</span>
+              <span class="prep-card-go">Открыть →</span>
+            </button>
+
+            <button type="button" class="prep-card" data-prep-open="methods" role="tab" aria-expanded="false">
+              <span class="prep-card-meta">Справочник</span>
+              <span class="prep-card-title">Методики и скрытые доступы</span>
+              <span class="prep-card-sub">Лицо, грудь, тело и рубцы: как проходит операция и сколько восстановление.</span>
+              <span class="prep-card-go">Открыть →</span>
+            </button>
+          </div>
+
+          <div class="prep-panel" data-prep-panel="calibrator" hidden>
+            <div id="calibrator-mount"></div>
+          </div>
+
+          <div class="prep-panel" data-prep-panel="triage" hidden>
+            <div id="simulator-mount"></div>
+          </div>
+
+          <div class="prep-panel" data-prep-panel="methods" hidden>
+            <div class="proc-tabs-bar" id="proc-tabs-mount"></div>
+            <div id="proc-panel-mount"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. APPOINTMENT -->
+      <section id="appointment" class="section-block">
+        <div class="section-shell">
+          <div class="section-header-split">
+            <div>
+              <span class="mono-tag">Очный приём в Москве</span>
+              <h2 class="section-title serif-heading">
+                Запись на <span class="italic-accent">консультацию</span>
+              </h2>
+            </div>
+            <p class="section-desc">
+              Приём ведётся в Институте пластической хирургии и косметологии (ул. Ольховская, д. 27). Выберите формат
+              визита: плановый график или приоритетное окно с трансфером.
+            </p>
+          </div>
+
+          <div class="appointment-cards-grid">
+            <div class="appt-tier-card">
+              <div>
+                <span class="appt-price-badge">Плановый график ИПХиК</span>
+                <h3 class="serif-heading" style="font-size:1.45rem; margin:14px 0 10px;">Очная консультация в клинике</h3>
+                <ul class="appt-perks-list">
+                  <li><span>•</span><span>Подробный осмотр и честная оценка показаний (45–60 минут)</span></li>
+                  <li><span>•</span><span>Разбор ваших референсов и пошаговый план восстановления</span></li>
+                  <li><span>•</span><span>Запись на ближайшие открытые дни расписания</span></li>
+                </ul>
+              </div>
+              <button type="button" class="btn-outline" data-open-booking style="justify-content:center; min-height:50px;">
+                Выбрать плановую запись →
+              </button>
+            </div>
+
+            <div class="appt-tier-card tier-priority">
+              <div>
+                <span class="appt-price-badge">Приоритетная запись · 10 000 ₽</span>
+                <h3 class="serif-heading" style="font-size:1.45rem; margin:14px 0 10px;">Больше дат + подача автомобиля</h3>
+                <ul class="appt-perks-list">
+                  <li><span>✓</span><span><strong>Расширенные даты</strong>, включая дополнительные утренние и вечерние окна</span></li>
+                  <li><span>✓</span><span><strong>Подача автомобиля</strong> к вашему адресу на консультацию и обратно домой</span></li>
+                  <li><span>✓</span><span>Для жителей <strong>Москвы и Подмосковья</strong></span></li>
+                </ul>
+              </div>
+              <button type="button" class="btn-bronze" data-open-priority-booking style="justify-content:center; min-height:50px;">
+                Оформить приоритетную запись (10 000 ₽) →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" id="evritech-partner">
+      <div class="section-shell">
+        <div class="footer-grid">
+          <div>
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+              <div class="brand-monogram" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.3);">ЛБ</div>
+              <div>
+                <div style="font-weight:600; font-size:1.1rem; color:#fff;">Лариса Адильевна Биячуева</div>
+                <div style="font-size:0.78rem; color:var(--ink-muted-dark);">Пластический и реконструктивный хирург · ISAPS</div>
+              </div>
+            </div>
+
+            <div class="footer-evritech-box">
+              <div class="evr-title">Технологическое обеспечение — ООО «ЭВРИТЕХ» (heuristics.ru)</div>
+              <p>Цифровая архитектура платформы, интерактивные модули подготовки к визиту и локальный контур защиты данных (152-ФЗ РФ).</p>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Адрес приёма</h4>
+            <ul class="footer-list">
+              <li>АО «Институт пластической хирургии и косметологии» (ИПХиК)</li>
+              <li>Москва, ул. Ольховская, д. 27 (м. Красносельская)</li>
+              <li><a href="tel:+74957750102">+7 (495) 775-01-02</a></li>
+              <li><a href="mailto:art.surgery.correspondence@gmail.com">art.surgery.correspondence@gmail.com</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Разделы</h4>
+            <ul class="footer-list">
+              <li><a href="#results">Результаты До и После</a></li>
+              <li><a href="#doctor">О враче</a></li>
+              <li><a href="#prepare">Разобраться перед визитом</a></li>
+              <li><a href="#appointment">Запись и трансфер</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="legal-meta-row">
+          <span>
+            Персональный информационный ресурс пластического хирурга Л. А. Биячуевой. Медицинский приём и операции
+            проводятся на базе лицензированной медицинской организации АО «ИПХиК». Материалы носят ознакомительный
+            характер и не заменяют очную консультацию врача.
+          </span>
+          <span>© 2026 Art Surgery × ООО «ЭВРИТЕХ»</span>
+        </div>
+      </div>
+
+      <div class="statutory-medical-disclaimer">Имеются противопоказания. Необходима консультация специалиста. 18+</div>
+    </footer>
+
+    <!-- MOBILE BOTTOM DOCK — 3 items -->
+    <nav class="mobile-thumb-dock" id="mobile-thumb-dock" aria-label="Быстрая мобильная навигация">
+      <a href="#results" class="dock-item active" data-dock-sec="results">
+        <span class="dock-icon">◐</span>
+        <span>Результаты</span>
+      </a>
+      <a href="#prepare" class="dock-item" data-dock-sec="prepare">
+        <span class="dock-icon">✦</span>
+        <span>Разобраться</span>
+      </a>
+      <button type="button" class="dock-item dock-cta" id="mobile-dock-book" data-open-booking>
+        <span class="dock-icon">→</span>
+        <span id="mobile-dock-book-label">Запись</span>
+      </button>
+    </nav>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox-backdrop" id="image-lightbox" aria-hidden="true">
+      <button type="button" class="lightbox-close-btn" id="lightbox-close" aria-label="Закрыть фото">✕</button>
+      <div id="lightbox-content-slot"></div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+
+    <!-- BOOKING SHEET (swipe down to dismiss) -->
+    <div class="modal-backdrop" id="booking-modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-window" id="booking-sheet-window">
+        <div class="sheet-drag-zone" aria-hidden="true">
+          <div class="sheet-grabber-pill"></div>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Закрыть">✕</button>
+
+        <div class="sheet-drag-zone" style="align-items:flex-start; padding:0 0 6px;">
+          <h3 class="serif-heading" style="font-size:1.45rem;">Запись на консультацию</h3>
+          <p style="font-size:0.88rem; color:var(--ink-secondary); margin-top:3px;">Клиника ИПХиК · Москва, ул. Ольховская, 27</p>
+        </div>
+
+        <div id="modal-passport-slot"></div>
+
+        <form id="priority-booking-form">
+          <div class="form-field">
+            <label for="booking-name">Ваше имя</label>
+            <input type="text" id="booking-name" required placeholder="Марина" autocomplete="name" />
+          </div>
+
+          <div class="form-field">
+            <label for="booking-phone">Телефон</label>
+            <input type="tel" id="booking-phone" required placeholder="+7 (999) 000-00-00" autocomplete="tel" />
+          </div>
+
+          <div class="form-field">
+            <label>Где удобнее написать вам</label>
+            <div class="channel-pills-row">
+              <button type="button" class="channel-pill-btn active" data-channel-pick="Telegram">Telegram</button>
+              <button type="button" class="channel-pill-btn" data-channel-pick="WhatsApp">WhatsApp</button>
+              <button type="button" class="channel-pill-btn" data-channel-pick="Звонок">Звонок</button>
+            </div>
+          </div>
+
+          <label class="priority-upgrade-card">
+            <input type="checkbox" id="booking-priority-check" />
+            <div style="flex:1;">
+              <div class="priority-upgrade-top">
+                <span class="priority-upgrade-title">Приоритетная запись</span>
+                <span class="priority-price-tag">10 000 ₽</span>
+              </div>
+              <p class="priority-upgrade-desc">
+                Больше доступных дат + подача автомобиля на консультацию и обратно домой. Доступно по Москве и Подмосковью.
+              </p>
+            </div>
+          </label>
+
+          <label class="consent-row">
+            <input type="checkbox" required checked />
+            <span>Соглашаюсь на обработку контактных данных для связи (ФЗ № 152-ФЗ).</span>
+          </label>
+
+          <button type="submit" class="btn-primary" id="booking-submit-btn" style="width:100%; justify-content:center; min-height:50px; font-size:0.95rem;">
+            Записаться на консультацию →
+          </button>
+        </form>
+
+        <div id="booking-success-box" style="display:none; margin-top:12px;"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

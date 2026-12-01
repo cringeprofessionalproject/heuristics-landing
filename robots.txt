@@ -14,5 +14,7 @@ Disallow: /scientific.html
 Disallow: /splash-style.html
 Disallow: /oracle-style.html
 Disallow: /institution.html
+Disallow: /art-surgery/
+Disallow: /osteo-atlas/
 
 Sitemap: https://heuristics.ru/sitemap.xml
