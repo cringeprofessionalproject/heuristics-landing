@@ -28,6 +28,79 @@
 </head>
 <body>
   <div id="osteo-atlas-root"></div>
-  <script type="module" src="./assets/osteo-atlas.js"></script>
+  <script>
+    (function () {
+      var sp = new URLSearchParams(window.location.search);
+      var isReviewShell =
+        (sp.has('review') && sp.get('review') !== '0') ||
+        sp.get('studio') === '1' ||
+        window.location.hash === '#review';
+      var isEmbeddedInStudio = sp.get('rk_studio') === '1';
+
+      if (isReviewShell && !isEmbeddedInStudio) {
+        // Единый модульный режим правок Heuristics · Edu Studio (1:1 со Студией Академии)
+        document.title = 'Режим правок · OsteoAtlas 3D | Heuristics · Edu';
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = './studio.css';
+        document.head.appendChild(link);
+
+        var st = document.createElement('script');
+        st.src = './studio.js';
+        document.body.appendChild(st);
+        return;
+      }
+
+      // Штатный запуск 3D-атласа
+      var app = document.createElement('script');
+      app.type = 'module';
+      app.src = './assets/osteo-atlas.js';
+      document.body.appendChild(app);
+
+      // Если запущен внутри левой сцены Студии — подключаем мост review-kit и живой контекст экрана
+      if (isEmbeddedInStudio) {
+        // Скрываем старую внутреннюю кнопку «✎ Рецензия» внутри бандла, так как работает внешняя Студия
+        var hideLegacy = document.createElement('style');
+        hideLegacy.textContent = 'button[title*="Пульт рецензирования"] { display: none !important; }';
+        document.head.appendChild(hideLegacy);
+
+        var rk = document.createElement('script');
+        rk.src = './review-kit/review-kit.js';
+        rk.setAttribute('data-project', 'OsteoAtlas 3D');
+        rk.setAttribute('data-embedded', 'studio');
+        document.head.appendChild(rk);
+
+        var lastLabel = '';
+        var pushContext = function () {
+          if (!window.parent || window.parent === window) return;
+          var root = document.getElementById('osteo-atlas-root');
+          if (!root) return;
+          var h = root.querySelector('h1, h2, h3');
+          var title = h && h.textContent ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+          var label = title ? title.slice(0, 72) : 'Клиническая остеология черепа';
+          if (label && label !== lastLabel) {
+            lastLabel = label;
+            window.parent.postMessage(
+              { type: 'academy:studio-context', slug: 'osteo-atlas', screen: 'atlas', label: label },
+              window.location.origin
+            );
+          }
+        };
+        setInterval(pushContext, 700);
+        setTimeout(pushContext, 400);
+        window.addEventListener('click', function () { setTimeout(pushContext, 180); }, true);
+      } else {
+        // В обычном режиме клик по старой кнопке «✎ Рецензия» переводит в новый единый блок Студии
+        window.addEventListener('click', function (e) {
+          var btn = e.target && e.target.closest && e.target.closest('button[title*="Пульт рецензирования"]');
+          if (btn) {
+            e.preventDefault();
+            e.stopPropagation();
+            window.location.href = './?review=1';
+          }
+        }, true);
+      }
+    })();
+  </script>
 </body>
 </html>
