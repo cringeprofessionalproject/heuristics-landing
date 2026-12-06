@@ -133,6 +133,145 @@
             applyColorScheme(next);
             updateAllSwitches(next);
         });
+
+        mountStealthContours();
+    }
+
+    function mountStealthContours() {
+        var switchEl = document.querySelector('.contour-switch');
+        if (!switchEl) return;
+
+        var STEALTH_CONTOURS = [
+            {
+                id: 'kso',
+                label: 'kso',
+                title: 'Корпоративные игровые платформы и 3D‑тренажёры',
+                prodHref: 'https://kso.heuristics.ru',
+                localHref: '/kso/',
+                hostRe: /\/\/k[sd]o\.heuristics\.ru/i
+            },
+            {
+                id: 'probe',
+                label: 'probe',
+                title: 'Heuristics · Probe — фильтр кандидатов за 7 минут до собеседования',
+                prodHref: 'https://kso.heuristics.ru/probe/',
+                localHref: '/branches/probe/',
+                hostRe: /(\/\/probe\.heuristics\.ru|\/(branches\/)?probe(\/|$))/i
+            },
+            {
+                id: 'atlas',
+                label: 'atlas',
+                title: 'Heuristics · Atlas 3D — интерактивные 3D‑планы операций и станков',
+                prodHref: 'https://kso.heuristics.ru/atlas/',
+                localHref: '/branches/atlas/',
+                hostRe: /(\/\/atlas\.heuristics\.ru|\/(branches\/)?atlas(\/|$))/i
+            },
+            {
+                id: 'arena',
+                label: 'arena',
+                title: 'Heuristics · Arena — бизнес‑игры по QR на большой экран',
+                prodHref: 'https://kso.heuristics.ru/arena/',
+                localHref: '/branches/arena/',
+                hostRe: /(\/\/arena\.heuristics\.ru|\/(branches\/)?arena(\/|$))/i
+            }
+        ];
+        var LS_KEY = 'heu_unlocked_contours';
+        var COOKIE_NAME = 'heu_contours';
+        var found = {};
+
+        // 1. localStorage
+        try {
+            var raw = localStorage.getItem(LS_KEY);
+            if (raw) {
+                var arr = JSON.parse(raw);
+                if (Array.isArray(arr)) {
+                    arr.forEach(function (x) { found[String(x).toLowerCase()] = true; });
+                }
+            }
+        } catch (e) {}
+
+        // 2. Shared cookie (.heuristics.ru or localhost)
+        try {
+            var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + COOKIE_NAME + '=([^;]*)'));
+            if (m && m[1]) {
+                decodeURIComponent(m[1]).split(',').forEach(function (s) {
+                    var k = s.trim().toLowerCase();
+                    if (k) found[k] = true;
+                });
+            }
+        } catch (e) {}
+
+        // 3. Query param ?from=kso (and clean address bar)
+        try {
+            var url = new URL(window.location.href);
+            var fromParam = url.searchParams.get('from');
+            if (fromParam) {
+                var matched = false;
+                fromParam.split(',').forEach(function (s) {
+                    var k = s.trim().toLowerCase();
+                    if (STEALTH_CONTOURS.some(function (c) { return c.id === k; })) {
+                        found[k] = true;
+                        matched = true;
+                    }
+                });
+                if (matched) {
+                    url.searchParams.delete('from');
+                    window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+                }
+            }
+        } catch (e) {}
+
+        // 4. Referrer fallback
+        try {
+            var ref = document.referrer || '';
+            STEALTH_CONTOURS.forEach(function (c) {
+                if (c.hostRe.test(ref)) found[c.id] = true;
+            });
+        } catch (e) {}
+
+        var activeIds = [];
+        STEALTH_CONTOURS.forEach(function (c) {
+            if (found[c.id]) activeIds.push(c.id);
+        });
+
+        if (!activeIds.length) return;
+
+        // Persist unlocked state
+        try {
+            localStorage.setItem(LS_KEY, JSON.stringify(activeIds));
+        } catch (e) {}
+        try {
+            var host = window.location.hostname;
+            var domainAttr = (host === 'heuristics.ru' || /\.heuristics\.ru$/i.test(host))
+                ? '; domain=heuristics.ru; Secure'
+                : '';
+            document.cookie = COOKIE_NAME + '=' + encodeURIComponent(activeIds.join(',')) + '; path=/; max-age=31536000; SameSite=Lax' + domainAttr;
+        } catch (e) {}
+
+        var isLocalTree = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.pathname.indexOf('/main/') === 0;
+
+        // Render unlocked contour pills cleanly inside .contour-switch
+        STEALTH_CONTOURS.forEach(function (c) {
+            if (!found[c.id]) return;
+            if (switchEl.querySelector('[data-contour-id="' + c.id + '"]')) return;
+            var a = document.createElement('a');
+            a.className = 'contour-pill';
+            a.setAttribute('data-contour-id', c.id);
+            a.href = isLocalTree ? c.localHref : c.prodHref;
+            a.title = c.title;
+            a.textContent = c.label;
+            switchEl.appendChild(a);
+        });
+
+        // Propagate ?from=... to edu pill for strict browsers
+        try {
+            var eduLink = switchEl.querySelector('a[href*="edu.heuristics.ru"]');
+            if (eduLink && !isLocalTree) {
+                var u = new URL(eduLink.href);
+                u.searchParams.set('from', activeIds.join(','));
+                eduLink.href = u.toString();
+            }
+        } catch (e) {}
     }
 
     if (document.readyState === 'loading') {

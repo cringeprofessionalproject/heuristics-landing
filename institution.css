@@ -113,7 +113,7 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 :focus-visible { outline: 2px solid var(--oxide); outline-offset: 2px; }
 
 body {
@@ -500,7 +500,7 @@ h3 {
 .hero { padding: 64px 48px 48px; }
 
 .hero-inner, .hero-grid {
-    max-width: 1200px;
+    max-width: 1104px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: 0.96fr 1.04fr;
@@ -564,7 +564,7 @@ h3 {
     padding: 60px 48px;
 }
 
-.viz-inner { max-width: 1200px; margin: 0 auto; }
+.viz-inner { max-width: 1104px; margin: 0 auto; }
 .viz-header { margin-bottom: 24px; }
 .viz-header h2 { font-size: 1.8rem; margin-bottom: 8px; }
 .viz-caption { font-family: var(--serif); font-size: 1.08rem; color: var(--ink-soft); line-height: 1.65; }
@@ -596,7 +596,7 @@ canvas#matchingViz {
 
 /* ─── METHOD (Editorial cards instead of pitch-black boxes) ─── */
 .method { padding: 64px 48px; }
-.method-inner { max-width: 1200px; margin: 0 auto; }
+.method-inner { max-width: 1104px; margin: 0 auto; }
 
 .method-grid {
     display: grid;
@@ -665,7 +665,7 @@ canvas#matchingViz {
     background: var(--warm-white);
     padding: 64px 48px;
 }
-.results-inner { max-width: 1200px; margin: 0 auto; }
+.results-inner { max-width: 1104px; margin: 0 auto; }
 .results-caption { font-family: var(--serif); font-size: 1.1rem; color: var(--ink-soft); margin-bottom: 32px; }
 
 .results-grid {
@@ -730,7 +730,7 @@ canvas#matchingViz {
     border-top: 1px solid var(--stone-light);
     padding: 64px 48px;
 }
-.instrument-inner { max-width: 1200px; margin: 0 auto; }
+.instrument-inner { max-width: 1104px; margin: 0 auto; }
 .inst-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
