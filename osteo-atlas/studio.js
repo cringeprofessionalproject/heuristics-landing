@@ -213,6 +213,43 @@
     if (/Windows/i.test(navigator.userAgent)) return '%USERPROFILE%\\Downloads\\' + fileName;
     return '~/Downloads/' + fileName;
   }
+  function imageBlobToJpegDataUrl(blob) {
+    return new Promise(function (resolve) {
+      var objUrl = URL.createObjectURL(blob);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var MAX_DIM = 1600;
+          var w = img.naturalWidth || 800;
+          var h = img.naturalHeight || 600;
+          if (w > MAX_DIM || h > MAX_DIM) {
+            var k = Math.min(MAX_DIM / w, MAX_DIM / h);
+            w = Math.max(1, Math.round(w * k));
+            h = Math.max(1, Math.round(h * k));
+          }
+          var canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          var out = canvas.toDataURL('image/jpeg', 0.88);
+          URL.revokeObjectURL(objUrl);
+          resolve(out);
+        } catch (e) {
+          URL.revokeObjectURL(objUrl);
+          resolve(null);
+        }
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(objUrl);
+        resolve(null);
+      };
+      img.src = objUrl;
+    });
+  }
+
   function dataUrlToBytes(dataUrl) {
     try {
       var comma = dataUrl.indexOf(',');
@@ -699,7 +736,7 @@
     var trimmedAfter = state.replaceText.trim();
     var hasDiff = Boolean(state.picked && state.picked.leaf && state.showReplaceBox && trimmedAfter && trimmedAfter !== state.picked.before);
     var round = latestRound();
-    if (!trimmedComment && !hasDiff) return round.items;
+    if (!trimmedComment && !hasDiff && !state.manualShot) return round.items;
 
     var shot = (state.picked && state.picked.shotDataUrl) || state.manualShot || null;
     var id = 'r_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
@@ -708,7 +745,7 @@
     var newItem = {
       id: id,
       entryType: hasDiff && !trimmedComment ? 'text' : 'issue',
-      comment: trimmedComment,
+      comment: trimmedComment || (state.manualShot && !hasDiff ? 'Приложенный скриншот' : ''),
       box: state.picked ? state.picked.box : undefined,
       selector: state.picked && state.picked.selector ? state.picked.selector : undefined,
       section: state.picked
@@ -845,7 +882,7 @@
 
   function draftHasContent() {
     if (isArchive()) return false;
-    if (state.comment.trim().length > 0) return true;
+    if (state.comment.trim().length > 0 || state.manualShot) return true;
     if (state.picked && state.picked.leaf && state.showReplaceBox && state.replaceText.trim() && state.replaceText.trim() !== state.picked.before) {
       return true;
     }
@@ -988,7 +1025,16 @@
     var html =
       '<div class="st-panel-head">' +
         '<span class="st-panel-title">Правки · v' + cur.version + ' (' + items.length + ')</span>' +
-        '<button type="button" class="st-mini-link" data-act="toggle-hint">' + (state.showHint ? 'Скрыть' : '? Подсказка') + '</button>' +
+        '<div class="st-help-wrap">' +
+          '<button type="button" class="st-help-trigger" aria-describedby="st-help-popover">? Подсказка</button>' +
+          '<div id="st-help-popover" class="st-help-popover" role="tooltip">' +
+            '<ol class="st-hint-steps">' +
+              '<li><b>Выделите область</b> мышью на экране или вставьте свой скриншот из буфера (<b>⌘V</b> / «📋 Вставить скрин»)</li>' +
+              '<li><b>Напишите комментарий</b> — сохранится автоматически в текущую <b>v' + last.version + '</b></li>' +
+              '<li><b>Передайте агенту</b> кнопками внизу — после обновления старые правки останутся в архиве <b>v' + last.version + '</b></li>' +
+            '</ol>' +
+          '</div>' +
+        '</div>' +
       '</div>';
 
     if (state.store.rounds.length > 1 || last.items.length > 0) {
@@ -1009,18 +1055,6 @@
       html += '</div>';
     }
 
-    if (state.showHint) {
-      html +=
-        '<div class="st-hint-box" role="note">' +
-          '<ol class="st-hint-steps">' +
-            '<li><b>Выделите область</b> на экране мышью — красная рамка на снимке появится сама</li>' +
-            '<li><b>Напишите комментарий</b> — сохранится автоматически в текущую <b>v' + last.version + '</b></li>' +
-            '<li><b>Скопируйте в буфер с картинками</b> (или скачайте <code>.zip</code>) — после обновления старые правки останутся в архиве <b>v' + last.version + '</b></li>' +
-          '</ol>' +
-          '<button type="button" class="st-hint-close" data-act="dismiss-hint">Понятно</button>' +
-        '</div>';
-    }
-
     html += '<div class="st-body">';
 
     if (archive) {
@@ -1036,10 +1070,11 @@
       var shotPreview = (state.picked && state.picked.shotDataUrl) || state.manualShot;
       html +=
         '<div class="st-composer">' +
-          '<div style="display:flex;gap:6px">' +
-            '<button type="button" class="st-btn ' + (state.picking ? 'pick-active' : 'primary') + '" style="flex:1" data-act="toggle-pick">' +
-              (state.picking ? '✕ Выделите область мышью (Esc — отмена)' : '▢ Выделить область на экране') +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+            '<button type="button" class="st-btn ' + (state.picking ? 'pick-active' : 'primary') + '" style="flex:1;min-width:168px" data-act="toggle-pick">' +
+              (state.picking ? '✕ Выделите мышью (Esc)' : '▢ Выделить область') +
             '</button>' +
+            '<button type="button" class="st-btn" data-act="paste-shot" title="Вставить свой скриншот из буфера обмена (или нажмите ⌘V / Ctrl+V в поле текста)">📋 Вставить скрин</button>' +
             (!state.picked ? '<button type="button" class="st-btn" data-act="capture-screen" title="Приложить снимок текущего экрана">' + (state.capturingShot ? '…' : '📸') + '</button>' : '') +
           '</div>';
 
@@ -1075,7 +1110,7 @@
       }
 
       html +=
-        '<textarea class="st-textarea" id="st-comment-ta" rows="3" placeholder="Что поправить или добавить на этом экране?">' + esc(state.comment) + '</textarea>';
+        '<textarea class="st-textarea" id="st-comment-ta" rows="3" placeholder="Что поправить или добавить? (можно вставить свой скрин через ⌘V)">' + esc(state.comment) + '</textarea>';
 
       if (state.capturingShot && !shotPreview) {
         html += '<div style="font-size:0.78rem;color:var(--teal);font-family:var(--mono)">⏳ Готовлю снимок выделенной области…</div>';
@@ -1216,6 +1251,103 @@
     }
   });
 
+  function attachPastedBlob(blob, editItemId) {
+    imageBlobToJpegDataUrl(blob).then(function (dataUrl) {
+      if (!dataUrl) {
+        showToast('Не удалось прочитать изображение из буфера');
+        return;
+      }
+      if (editItemId) {
+        var eit = currentRound().items.find(function (x) { return x.id === editItemId; });
+        if (eit) {
+          eit.shotDataUrl = dataUrl;
+          eit.hasShot = true;
+          putShot(eit.id, dataUrl);
+          saveStore(state.store);
+          renderPanel();
+          showToast('Скриншот прикреплён к правке');
+        }
+        return;
+      }
+      if (state.picked) state.picked.shotDataUrl = dataUrl;
+      else state.manualShot = dataUrl;
+      renderPanel();
+      showToast('Скриншот вставлен из буфера обмена');
+      var ta = document.getElementById('st-comment-ta');
+      if (ta) ta.focus();
+    });
+  }
+
+  function handlePasteShotBtn(editItemId) {
+    if (!navigator.clipboard || typeof navigator.clipboard.read !== 'function') {
+      showToast('Нажмите ⌘V (или Ctrl+V) прямо внутри поля комментария');
+      return;
+    }
+    navigator.clipboard
+      .read()
+      .then(function (clipItems) {
+        var found = null;
+        for (var i = 0; i < clipItems.length; i++) {
+          var ci = clipItems[i];
+          var imgType = ci.types.find(function (t) { return t.indexOf('image/') === 0; });
+          if (imgType) {
+            found = ci.getType(imgType);
+            break;
+          }
+        }
+        if (!found) {
+          showToast('В буфере нет картинки — сделайте скриншот и нажмите ⌘V в поле текста');
+          var ta = document.getElementById('st-comment-ta');
+          if (ta) ta.focus();
+          return null;
+        }
+        return found;
+      })
+      .then(function (blob) {
+        if (blob) attachPastedBlob(blob, editItemId);
+      })
+      .catch(function () {
+        showToast('Нажмите ⌘V (или Ctrl+V) прямо внутри поля комментария, чтобы вставить скриншот');
+        var ta = document.getElementById('st-comment-ta');
+        if (ta) ta.focus();
+      });
+  }
+
+  panelEl.addEventListener('paste', function (e) {
+    if (isArchive()) return;
+    var items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].type.indexOf('image/') === 0) {
+        var file = items[i].getAsFile();
+        if (file) {
+          e.preventDefault();
+          attachPastedBlob(file, state.editingId || null);
+          return;
+        }
+      }
+    }
+  });
+
+  panelEl.addEventListener('dragover', function (e) {
+    if (!isArchive() && e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0) {
+      e.preventDefault();
+    }
+  });
+
+  panelEl.addEventListener('drop', function (e) {
+    if (isArchive()) return;
+    var files = e.dataTransfer && e.dataTransfer.files;
+    if (!files || !files.length) return;
+    for (var i = 0; i < files.length; i++) {
+      if (files[i].type.indexOf('image/') === 0) {
+        e.preventDefault();
+        attachPastedBlob(files[i], state.editingId || null);
+        return;
+      }
+    }
+  });
+
   panelEl.addEventListener('keydown', function (e) {
     if (e.target.id === 'st-comment-ta' && (e.metaKey || e.ctrlKey) && e.key === 'Enter') {
       e.preventDefault();
@@ -1272,6 +1404,8 @@
         sendToIframe({ type: 'rk:cmd', act: 'start-pick' });
       }
       renderPanel();
+    } else if (act === 'paste-shot') {
+      handlePasteShotBtn(actEl.getAttribute('data-id') || null);
     } else if (act === 'capture-screen') {
       state.capturingShot = true;
       renderPanel();

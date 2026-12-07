@@ -448,6 +448,7 @@
     $('.hint').hidden = true;
     drag = null;
     drawSel();
+    hideHl();
     document.removeEventListener('pointermove', pickMove, true);
     document.removeEventListener('pointerdown', pickMove, true);
     document.removeEventListener('pointerup', pickUp, true);
@@ -1148,10 +1149,15 @@
 
   /* ---------- метки на странице ---------- */
   function renderPins() {
+    if (isEmbeddedStudio) {
+      // В модульной Студии не оставляем залипающих контуров выделения поверх живого интерфейса:
+      // снимок с красной рамкой уже лежит в правой панели, а место подсвечивается по кнопке «показать».
+      pinsRoot.innerHTML = '';
+      return;
+    }
     var html = state.items
       .map(function (it, i) {
         if (it.box) {
-          // правка привязана к выделенной области: рисуем пунктирную рамку и номер в её углу
           return (
             '<div class="pb t-' + it.type + '" style="left:' + it.box.pageLeft + 'px;top:' + it.box.pageTop + 'px;width:' + it.box.width + 'px;height:' + it.box.height + 'px"></div>' +
             '<button class="pin t-' + it.type + '" data-pin="' + it.id + '" style="left:' + (it.box.pageLeft - 9) + 'px;top:' + (it.box.pageTop - 9) + 'px">' + (i + 1) + '</button>'
@@ -1268,6 +1274,7 @@
         var url = await blobToDataUrl(b);
         window.parent.postMessage({ type: 'rk:screen-captured', shotDataUrl: url }, window.location.origin);
       } else if (d.act === 'sync-items' && Array.isArray(d.items)) {
+        hideHl();
         // Сбрасываем удалённые замены текста
         state.items.forEach(function (oldIt) {
           if (oldIt.after && !d.items.some(function (n) { return n.id === oldIt.id && n.after === oldIt.after; })) {
