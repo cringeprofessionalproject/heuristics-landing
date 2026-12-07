@@ -1070,12 +1070,12 @@
       var shotPreview = (state.picked && state.picked.shotDataUrl) || state.manualShot;
       html +=
         '<div class="st-composer">' +
-          '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-            '<button type="button" class="st-btn ' + (state.picking ? 'pick-active' : 'primary') + '" style="flex:1;min-width:168px" data-act="toggle-pick">' +
-              (state.picking ? '✕ Выделите мышью (Esc)' : '▢ Выделить область') +
+          '<div style="display:flex;gap:5px">' +
+            '<button type="button" class="st-btn ' + (state.picking ? 'pick-active' : 'primary') + '" style="flex:1;min-width:0;padding:0 9px" data-act="toggle-pick">' +
+              (state.picking ? '✕ Отмена (Esc)' : '▢ Выделить область') +
             '</button>' +
-            '<button type="button" class="st-btn" data-act="paste-shot" title="Вставить свой скриншот из буфера обмена (или нажмите ⌘V / Ctrl+V в поле текста)">📋 Вставить скрин</button>' +
-            (!state.picked ? '<button type="button" class="st-btn" data-act="capture-screen" title="Приложить снимок текущего экрана">' + (state.capturingShot ? '…' : '📸') + '</button>' : '') +
+            '<button type="button" class="st-btn" style="padding:0 9px" data-act="paste-shot" title="Вставить свой скриншот из буфера обмена (или нажмите ⌘V / Ctrl+V в поле текста)">📋 Из буфера</button>' +
+            (!state.picked ? '<button type="button" class="st-btn" style="padding:0 9px" data-act="capture-screen" title="Приложить снимок текущего экрана">' + (state.capturingShot ? '…' : '📸') + '</button>' : '') +
           '</div>';
 
       if (state.picked) {
